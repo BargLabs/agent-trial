@@ -1,0 +1,21 @@
+name: Dunstan
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  deployments: read
+  checks: write
+  actions: read
+
+jobs:
+  handback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: BargLabs/dunstan@b5498e816358f1ed24e2c5e08b370f73965f17ab # v0.1.26
+        with:
+          report-source: pr-body
