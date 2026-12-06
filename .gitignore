@@ -39,3 +39,4 @@ src/*/_version.py
 # trial harness
 junit.xml
 .venv/
+.trial/
