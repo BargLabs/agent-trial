@@ -35,3 +35,7 @@ dmypy.json
 
 # hatch-vcs
 src/*/_version.py
+
+# trial harness
+junit.xml
+.venv/
