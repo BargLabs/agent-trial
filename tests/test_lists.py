@@ -29,3 +29,16 @@ import humanize
 )
 def test_natural_list(test_args: Iterable[Any], expected: str) -> None:
     assert humanize.natural_list(*test_args) == expected
+
+
+@pytest.mark.parametrize(
+    "items, expected",
+    [
+        (["a", "b", "c"], "a, b or c"),
+        (["a", "b"], "a or b"),
+        (["a"], "a"),
+        ([], ""),
+    ],
+)
+def test_natural_list_with_conjunction(items: list[str], expected: str) -> None:
+    assert humanize.natural_list(items, conjunction="or") == expected
