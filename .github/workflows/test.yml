@@ -26,4 +26,11 @@ jobs:
           pybabel --quiet compile --directory src/humanize/locale --domain humanize
           python -m pip install --disable-pip-version-check -e .
       - name: Test
-        run: python -m pytest -q --ignore=tests/test_benchmarks.py
+        run: python -m pytest -q --ignore=tests/test_benchmarks.py --junitxml=junit.xml
+      - name: Upload the test record for Dunstan
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dunstan-junit
+          path: junit.xml
+          if-no-files-found: error
