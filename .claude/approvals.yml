@@ -1,0 +1,16 @@
+version: 1
+mode: observe
+rules:
+  - purpose: "Documentation changes may qualify for Claude approval after a passing Code Review."
+    paths: ["README.md", "docs/**/*.md"]
+    verdict: { claude: comments, seats: 2 }
+    override:
+      - { if: "claude/code_review = pass", verdict: { claude: approves, seats: 1 } }
+  - purpose: "Changes outside the documentation require two people."
+    paths: ["**", "!README.md", "!docs/**/*.md"]
+    verdict: { claude: comments, seats: 2 }
+    advisory: [claude/code_review]
+  - purpose: "Changes to the review policy require two people."
+    paths: ["**/.claude/**"]
+    nested: inherit
+    verdict: { claude: comments, seats: 2 }
