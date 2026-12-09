@@ -1,4 +1,5 @@
 version: 1
+# Reports the policy decision without submitting an approval.
 mode: observe
 rules:
   - purpose: "Documentation changes may qualify for Claude approval after a passing Code Review."
