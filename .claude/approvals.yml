@@ -1,0 +1,13 @@
+# Claude Approvals policy for the Claude Ship trial (lab_notes#294).
+# Docs-only changes: Claude may approve once Code Review passes.
+# Everything else needs one person who is not an author.
+version: 1
+rules:
+  - purpose: "Docs-only changes: Claude may approve when its review passes."
+    paths: ["**/*.md", "docs/**"]
+    verdict: { claude: comments, seats: 1 }
+    override:
+      - { if: "claude/code_review = pass", verdict: { claude: approves, seats: [{ count: 1, from: everyone }] } }
+  - purpose: "Everything else takes one person who is not an author."
+    paths: ["**", "!**/*.md", "!docs/**"]
+    verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
